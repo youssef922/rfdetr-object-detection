@@ -1,0 +1,16 @@
+services:
+  detector:
+    build: .
+    image: rfdetr-object-detection:latest
+    ports:
+      - "7860:7860"
+    environment:
+      # Without a checkpoint in ./weights, the public COCO model is used.
+      DETECTION_THRESHOLD: "0.4"
+      # To load private weights from Hugging Face instead, set these (e.g. in a .env file):
+      # HF_MODEL_REPO: your-user/your-private-model
+      # HF_TOKEN: ${HF_TOKEN}
+    volumes:
+      # Drop checkpoint_best_total.pth here to use fine-tuned weights. Never committed (see .gitignore).
+      - ./weights:/app/weights:ro
+    restart: unless-stopped

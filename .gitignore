@@ -1,0 +1,39 @@
+# Model weights and exports: never versioned
+*.pth
+*.pt
+*.onnx
+*.engine
+*.safetensors
+*.ckpt
+weights/*
+!weights/.gitkeep
+
+# Data
+data/
+datasets/
+*.zip
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Notebooks checkpoints / IDE / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Gradio
+.gradio/
+flagged/
