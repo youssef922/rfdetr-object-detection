@@ -1,0 +1,1328 @@
+{
+ "model": "RF-DETR Medium fine-tuned (4 classes)",
+ "threshold": 0.4,
+ "gpu": "Tesla T4",
+ "results": [
+  {
+   "image": "books_1",
+   "source": {
+    "author": "Leon Brooks",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Stack_of_books_on_table.jpg"
+   },
+   "size": [
+    1024,
+    768
+   ],
+   "counts": {
+    "book": 6
+   },
+   "detections": [
+    {
+     "label": "book",
+     "confidence": 0.799,
+     "box_xyxy": [
+      188.2,
+      147.8,
+      544.4,
+      380.5
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.595,
+     "box_xyxy": [
+      135.3,
+      124.4,
+      844.0,
+      694.9
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.428,
+     "box_xyxy": [
+      115.5,
+      123.9,
+      523.8,
+      422.6
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.417,
+     "box_xyxy": [
+      397.6,
+      147.6,
+      796.9,
+      573.3
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.41,
+     "box_xyxy": [
+      115.9,
+      110.3,
+      656.7,
+      446.8
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.41,
+     "box_xyxy": [
+      155.2,
+      147.1,
+      851.2,
+      700.3
+     ]
+    }
+   ]
+  },
+  {
+   "image": "books_2",
+   "source": {
+    "author": "Alexander Grey",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Stack_of_multicolored_books_on_a_table.jpg"
+   },
+   "size": [
+    683,
+    1024
+   ],
+   "counts": {
+    "book": 13
+   },
+   "detections": [
+    {
+     "label": "book",
+     "confidence": 0.779,
+     "box_xyxy": [
+      267.1,
+      562.8,
+      679.7,
+      706.5
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.764,
+     "box_xyxy": [
+      187.2,
+      700.8,
+      678.2,
+      837.1
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.763,
+     "box_xyxy": [
+      185.3,
+      740.3,
+      676.3,
+      962.5
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.738,
+     "box_xyxy": [
+      259.2,
+      56.5,
+      675.9,
+      137.7
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.716,
+     "box_xyxy": [
+      291.6,
+      481.3,
+      674.5,
+      609.6
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.679,
+     "box_xyxy": [
+      316.6,
+      0.7,
+      683.4,
+      77.4
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.641,
+     "box_xyxy": [
+      312.0,
+      351.4,
+      680.3,
+      426.7
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.604,
+     "box_xyxy": [
+      266.2,
+      678.3,
+      674.8,
+      775.1
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.6,
+     "box_xyxy": [
+      305.3,
+      173.5,
+      676.6,
+      298.6
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.505,
+     "box_xyxy": [
+      288.8,
+      365.1,
+      676.6,
+      620.6
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.463,
+     "box_xyxy": [
+      299.0,
+      471.5,
+      675.8,
+      520.6
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.443,
+     "box_xyxy": [
+      297.6,
+      221.8,
+      675.2,
+      306.2
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.404,
+     "box_xyxy": [
+      288.5,
+      270.6,
+      676.8,
+      368.2
+     ]
+    }
+   ]
+  },
+  {
+   "image": "books_3",
+   "source": {
+    "author": "chuttersnap",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Books_in_stack_with_lamps_(Unsplash).jpg"
+   },
+   "size": [
+    1024,
+    683
+   ],
+   "counts": {
+    "book": 6
+   },
+   "detections": [
+    {
+     "label": "book",
+     "confidence": 0.838,
+     "box_xyxy": [
+      466.1,
+      547.3,
+      797.6,
+      612.6
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.793,
+     "box_xyxy": [
+      502.4,
+      387.5,
+      754.5,
+      433.3
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.782,
+     "box_xyxy": [
+      490.2,
+      498.5,
+      783.2,
+      566.9
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.779,
+     "box_xyxy": [
+      491.5,
+      456.3,
+      784.1,
+      502.2
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.741,
+     "box_xyxy": [
+      483.7,
+      432.5,
+      749.1,
+      461.8
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.641,
+     "box_xyxy": [
+      503.5,
+      357.9,
+      760.2,
+      387.6
+     ]
+    }
+   ]
+  },
+  {
+   "image": "clothes_1",
+   "source": {
+    "author": "Ejdowning00",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Clean_clothes.jpg"
+   },
+   "size": [
+    776,
+    1024
+   ],
+   "counts": {
+    "clothing": 2
+   },
+   "detections": [
+    {
+     "label": "clothing",
+     "confidence": 0.618,
+     "box_xyxy": [
+      89.2,
+      425.7,
+      707.0,
+      930.0
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.417,
+     "box_xyxy": [
+      399.8,
+      263.8,
+      676.0,
+      583.5
+     ]
+    }
+   ]
+  },
+  {
+   "image": "clothes_2",
+   "source": {
+    "author": "Christian Heilmann",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:T-Shirt_folding_skills_(4111373509).jpg"
+   },
+   "size": [
+    1024,
+    768
+   ],
+   "counts": {
+    "clothing": 17
+   },
+   "detections": [
+    {
+     "label": "clothing",
+     "confidence": 0.887,
+     "box_xyxy": [
+      333.7,
+      224.7,
+      497.2,
+      328.2
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.828,
+     "box_xyxy": [
+      177.8,
+      546.7,
+      358.5,
+      634.5
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.81,
+     "box_xyxy": [
+      324.1,
+      356.9,
+      507.2,
+      477.2
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.806,
+     "box_xyxy": [
+      480.0,
+      218.7,
+      649.9,
+      323.4
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.803,
+     "box_xyxy": [
+      174.6,
+      362.2,
+      341.8,
+      478.1
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.776,
+     "box_xyxy": [
+      507.7,
+      497.6,
+      669.7,
+      624.6
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.751,
+     "box_xyxy": [
+      658.0,
+      511.7,
+      816.2,
+      619.0
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.746,
+     "box_xyxy": [
+      174.1,
+      230.3,
+      342.5,
+      337.4
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.73,
+     "box_xyxy": [
+      347.5,
+      510.8,
+      515.4,
+      628.3
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.716,
+     "box_xyxy": [
+      823.4,
+      137.1,
+      964.3,
+      315.9
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.71,
+     "box_xyxy": [
+      501.8,
+      351.7,
+      657.0,
+      468.1
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.697,
+     "box_xyxy": [
+      655.4,
+      346.6,
+      807.9,
+      465.0
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.64,
+     "box_xyxy": [
+      10.5,
+      616.2,
+      259.3,
+      767.5
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.581,
+     "box_xyxy": [
+      638.6,
+      227.4,
+      799.1,
+      319.0
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.49,
+     "box_xyxy": [
+      127.4,
+      0.7,
+      509.4,
+      130.8
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.453,
+     "box_xyxy": [
+      866.5,
+      268.7,
+      982.3,
+      488.1
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.432,
+     "box_xyxy": [
+      876.6,
+      494.1,
+      954.1,
+      723.4
+     ]
+    }
+   ]
+  },
+  {
+   "image": "clothes_3",
+   "source": {
+    "author": "ParentingPatch",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thrift_Store_Baby_Clothes.JPG"
+   },
+   "size": [
+    1024,
+    768
+   ],
+   "counts": {
+    "clothing": 7
+   },
+   "detections": [
+    {
+     "label": "clothing",
+     "confidence": 0.577,
+     "box_xyxy": [
+      499.2,
+      52.7,
+      653.8,
+      282.1
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.576,
+     "box_xyxy": [
+      744.3,
+      92.5,
+      973.8,
+      273.9
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.572,
+     "box_xyxy": [
+      346.1,
+      107.5,
+      617.4,
+      340.8
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.504,
+     "box_xyxy": [
+      16.2,
+      506.5,
+      256.3,
+      681.8
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.466,
+     "box_xyxy": [
+      625.6,
+      179.9,
+      785.3,
+      365.2
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.465,
+     "box_xyxy": [
+      49.2,
+      84.8,
+      372.6,
+      365.7
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.439,
+     "box_xyxy": [
+      638.0,
+      76.7,
+      763.3,
+      227.2
+     ]
+    }
+   ]
+  },
+  {
+   "image": "clothes_4",
+   "source": {
+    "author": "KALX999",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jeans_at_a_store..jpg"
+   },
+   "size": [
+    1024,
+    682
+   ],
+   "counts": {
+    "clothing": 2
+   },
+   "detections": [
+    {
+     "label": "clothing",
+     "confidence": 0.91,
+     "box_xyxy": [
+      146.1,
+      3.5,
+      894.2,
+      670.1
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.66,
+     "box_xyxy": [
+      1.2,
+      304.3,
+      268.4,
+      635.0
+     ]
+    }
+   ]
+  },
+  {
+   "image": "clothes_5",
+   "source": {
+    "author": "MAKY.OREL",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Clothing_racks_in_second_hand_shop,_Prague.jpg"
+   },
+   "size": [
+    1024,
+    768
+   ],
+   "counts": {
+    "clothing": 11,
+    "other": 2
+   },
+   "detections": [
+    {
+     "label": "clothing",
+     "confidence": 0.73,
+     "box_xyxy": [
+      506.0,
+      149.4,
+      717.3,
+      271.4
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.677,
+     "box_xyxy": [
+      866.4,
+      111.7,
+      1024.4,
+      297.7
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.606,
+     "box_xyxy": [
+      268.6,
+      112.6,
+      393.4,
+      230.7
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.605,
+     "box_xyxy": [
+      668.0,
+      127.9,
+      815.7,
+      303.9
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.546,
+     "box_xyxy": [
+      792.1,
+      69.7,
+      924.1,
+      295.2
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.544,
+     "box_xyxy": [
+      462.9,
+      60.4,
+      573.6,
+      245.0
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.53,
+     "box_xyxy": [
+      332.0,
+      355.3,
+      385.3,
+      612.6
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.526,
+     "box_xyxy": [
+      28.9,
+      78.3,
+      159.3,
+      209.7
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.522,
+     "box_xyxy": [
+      517.8,
+      81.1,
+      685.0,
+      187.3
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.464,
+     "box_xyxy": [
+      426.7,
+      372.8,
+      540.0,
+      765.5
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.455,
+     "box_xyxy": [
+      2.2,
+      99.9,
+      56.7,
+      204.1
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.452,
+     "box_xyxy": [
+      634.6,
+      423.5,
+      775.1,
+      764.1
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.439,
+     "box_xyxy": [
+      28.9,
+      78.3,
+      159.3,
+      209.7
+     ]
+    }
+   ]
+  },
+  {
+   "image": "furniture_1",
+   "source": {
+    "author": "Wikiediter2029",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wooden_Dining_Chair.jpg"
+   },
+   "size": [
+    1024,
+    768
+   ],
+   "counts": {
+    "furniture": 2
+   },
+   "detections": [
+    {
+     "label": "furniture",
+     "confidence": 0.965,
+     "box_xyxy": [
+      278.5,
+      36.7,
+      835.6,
+      760.5
+     ]
+    },
+    {
+     "label": "furniture",
+     "confidence": 0.783,
+     "box_xyxy": [
+      -1.4,
+      -0.7,
+      188.5,
+      606.3
+     ]
+    }
+   ]
+  },
+  {
+   "image": "furniture_2",
+   "source": {
+    "author": "Allie from Mountain View, CA (upload by Herrick)",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nightstand_2184073576.jpg"
+   },
+   "size": [
+    768,
+    1024
+   ],
+   "counts": {
+    "furniture": 1,
+    "other": 4
+   },
+   "detections": [
+    {
+     "label": "other",
+     "confidence": 0.652,
+     "box_xyxy": [
+      535.7,
+      304.0,
+      652.7,
+      605.2
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.612,
+     "box_xyxy": [
+      365.9,
+      50.3,
+      644.4,
+      608.4
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.57,
+     "box_xyxy": [
+      545.8,
+      558.5,
+      626.8,
+      621.3
+     ]
+    },
+    {
+     "label": "furniture",
+     "confidence": 0.57,
+     "box_xyxy": [
+      -1.6,
+      510.1,
+      447.8,
+      1021.9
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.433,
+     "box_xyxy": [
+      476.5,
+      492.2,
+      528.1,
+      598.7
+     ]
+    }
+   ]
+  },
+  {
+   "image": "furniture_3",
+   "source": {
+    "author": "Chris Light",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2nd_flr_Kids_Chest_of_drawers_6258.jpg"
+   },
+   "size": [
+    683,
+    1024
+   ],
+   "counts": {
+    "furniture": 1,
+    "other": 1
+   },
+   "detections": [
+    {
+     "label": "furniture",
+     "confidence": 0.865,
+     "box_xyxy": [
+      416.9,
+      635.7,
+      681.6,
+      1024.4
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.524,
+     "box_xyxy": [
+      375.0,
+      371.1,
+      493.2,
+      488.7
+     ]
+    }
+   ]
+  },
+  {
+   "image": "furniture_4",
+   "source": {
+    "author": "www.Pixel.la Free Stock Photos",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Couch-furniture-living-room-sofa_(24300293356).jpg"
+   },
+   "size": [
+    1024,
+    679
+   ],
+   "counts": {
+    "furniture": 1
+   },
+   "detections": [
+    {
+     "label": "furniture",
+     "confidence": 0.663,
+     "box_xyxy": [
+      -3.5,
+      286.0,
+      1010.1,
+      672.9
+     ]
+    }
+   ]
+  },
+  {
+   "image": "mixed_1",
+   "source": {
+    "author": "Adele Berenstein",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_area.jpg"
+   },
+   "size": [
+    1024,
+    768
+   ],
+   "counts": {
+    "book": 1,
+    "furniture": 4,
+    "other": 1
+   },
+   "detections": [
+    {
+     "label": "furniture",
+     "confidence": 0.884,
+     "box_xyxy": [
+      270.9,
+      293.1,
+      479.8,
+      484.6
+     ]
+    },
+    {
+     "label": "furniture",
+     "confidence": 0.833,
+     "box_xyxy": [
+      9.2,
+      343.8,
+      523.1,
+      768.0
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.797,
+     "box_xyxy": [
+      440.8,
+      489.3,
+      565.7,
+      522.7
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.609,
+     "box_xyxy": [
+      820.7,
+      258.8,
+      1022.5,
+      470.5
+     ]
+    },
+    {
+     "label": "furniture",
+     "confidence": 0.587,
+     "box_xyxy": [
+      394.4,
+      484.0,
+      665.0,
+      687.0
+     ]
+    },
+    {
+     "label": "furniture",
+     "confidence": 0.428,
+     "box_xyxy": [
+      794.4,
+      434.7,
+      1022.5,
+      668.7
+     ]
+    }
+   ]
+  },
+  {
+   "image": "mixed_2",
+   "source": {
+    "author": "Sneha G Gupta",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Old_items_displayed_at_garage_sale.jpg"
+   },
+   "size": [
+    1024,
+    687
+   ],
+   "counts": {
+    "clothing": 7,
+    "other": 2
+   },
+   "detections": [
+    {
+     "label": "clothing",
+     "confidence": 0.667,
+     "box_xyxy": [
+      424.5,
+      220.0,
+      532.1,
+      292.1
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.651,
+     "box_xyxy": [
+      143.9,
+      208.6,
+      253.0,
+      349.6
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.588,
+     "box_xyxy": [
+      487.1,
+      119.5,
+      589.5,
+      190.3
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.568,
+     "box_xyxy": [
+      533.2,
+      279.2,
+      609.1,
+      353.7
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.547,
+     "box_xyxy": [
+      511.1,
+      197.6,
+      606.4,
+      275.8
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.538,
+     "box_xyxy": [
+      471.9,
+      292.2,
+      539.2,
+      373.9
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.537,
+     "box_xyxy": [
+      231.2,
+      116.7,
+      333.9,
+      222.5
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.512,
+     "box_xyxy": [
+      98.2,
+      140.6,
+      193.3,
+      222.2
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.49,
+     "box_xyxy": [
+      876.2,
+      319.3,
+      1003.6,
+      445.6
+     ]
+    }
+   ]
+  },
+  {
+   "image": "mixed_3",
+   "source": {
+    "author": "Nick-D",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Men%27s_clothes_and_books_in_Vinnies_on_King_Street_Newtown_June_2026.jpg"
+   },
+   "size": [
+    1024,
+    768
+   ],
+   "counts": {
+    "clothing": 4
+   },
+   "detections": [
+    {
+     "label": "clothing",
+     "confidence": 0.873,
+     "box_xyxy": [
+      350.7,
+      352.0,
+      492.0,
+      531.4
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.772,
+     "box_xyxy": [
+      464.0,
+      372.7,
+      598.3,
+      551.4
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.53,
+     "box_xyxy": [
+      602.7,
+      309.0,
+      683.2,
+      512.5
+     ]
+    },
+    {
+     "label": "clothing",
+     "confidence": 0.5,
+     "box_xyxy": [
+      370.3,
+      204.0,
+      449.2,
+      322.0
+     ]
+    }
+   ]
+  },
+  {
+   "image": "mixed_4",
+   "source": {
+    "author": "Kotivalo",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg"
+   },
+   "size": [
+    1024,
+    768
+   ],
+   "counts": {
+    "book": 1,
+    "furniture": 2,
+    "other": 6
+   },
+   "detections": [
+    {
+     "label": "furniture",
+     "confidence": 0.689,
+     "box_xyxy": [
+      743.7,
+      350.5,
+      957.5,
+      614.1
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.621,
+     "box_xyxy": [
+      305.2,
+      40.7,
+      347.2,
+      102.9
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.615,
+     "box_xyxy": [
+      508.8,
+      48.9,
+      549.2,
+      102.8
+     ]
+    },
+    {
+     "label": "book",
+     "confidence": 0.591,
+     "box_xyxy": [
+      35.7,
+      334.6,
+      198.1,
+      487.4
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.567,
+     "box_xyxy": [
+      438.4,
+      431.3,
+      508.0,
+      451.8
+     ]
+    },
+    {
+     "label": "furniture",
+     "confidence": 0.566,
+     "box_xyxy": [
+      240.9,
+      436.9,
+      823.7,
+      755.7
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.562,
+     "box_xyxy": [
+      701.9,
+      52.3,
+      740.3,
+      114.5
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.494,
+     "box_xyxy": [
+      277.1,
+      371.6,
+      326.8,
+      444.3
+     ]
+    },
+    {
+     "label": "other",
+     "confidence": 0.453,
+     "box_xyxy": [
+      719.3,
+      305.0,
+      780.9,
+      412.4
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Inference on 16 freely licensed Wikimedia Commons photos, none from the training or test data. ~80 ms per image on a T4."
+}

@@ -1,7 +1,6 @@
 # Détection d'objets RF-DETR pour annonces de seconde main
 
 [![CI](https://github.com/youssef922/rfdetr-object-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/youssef922/rfdetr-object-detection/actions/workflows/ci.yml)
-[![Démo en ligne](https://img.shields.io/badge/%F0%9F%A4%97%20D%C3%A9mo%20en%20ligne-Hugging%20Face-yellow)](https://huggingface.co/spaces/yous922/rfdetr-object-detection)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![Modèle](https://img.shields.io/badge/mod%C3%A8le-RF--DETR%20Medium-2E86AB)
 
@@ -13,8 +12,8 @@
 > Les données d'entraînement, les poids du modèle entraîné et le reste du pipeline de production appartiennent à
 > l'entreprise et **ne sont pas publiés**.
 > Ce dépôt présente **ma contribution** : le modèle de détection d'objets, réécrit sous forme de service autonome.
-> La [démo en ligne](https://huggingface.co/spaces/yous922/rfdetr-object-detection) utilise le vrai modèle entraîné
-> (poids stockés dans un dépôt privé) ; l'image Docker de ce dépôt fait tourner le même code avec les poids publics COCO.
+> La [galerie](#sur-des-photos-jamais-vues) montre le vrai modèle entraîné sur de nouvelles photos ; l'image Docker de ce
+> dépôt fait tourner le même code avec les poids publics COCO.
 
 ## Le problème
 
@@ -75,6 +74,43 @@ qui n'est ni un vêtement, ni un livre, ni un meuble : très hétérogène par n
 première piste d'amélioration (voir [Limites et suites](#limites-et-suites)). Avec seulement 10 meubles et 6 objets
 « autre » dans le jeu de test, les scores de ces deux classes sont des indications plus que des mesures précises.
 
+## Sur des photos jamais vues
+
+Le modèle entraîné, appliqué à 16 photos libres de droits de Wikimedia Commons, **dont aucune ne vient des données
+d'entraînement ou de test** (~80 ms par image sur un T4). Les 16 résultats, échecs compris, sont dans
+[`docs/gallery/detections.json`](docs/gallery/detections.json).
+
+**Là où ça marche**
+
+<table>
+<tr>
+<td width="33%"><img src="docs/gallery/books_2.jpg" alt="13 livres empilés détectés un par un"><br><sub>13 livres empilés, trouvés un par un</sub></td>
+<td width="33%"><img src="docs/gallery/clothes_2.jpg" alt="17 t-shirts pliés en rayon"><br><sub>17 t-shirts pliés en rayon</sub></td>
+<td width="33%"><img src="docs/gallery/clothes_3.jpg" alt="Vêtements de bébé étalés"><br><sub>Vêtements de bébé étalés, une photo d'annonce typique</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/books_3.jpg" alt="Livres empilés sur un bureau"><br><sub>Livres sur un bureau, sans confondre les lampes</sub></td>
+<td><img src="docs/gallery/furniture_1.jpg" alt="Chaise"><br><sub>Une chaise, et celle coupée au bord de l'image</sub></td>
+<td><img src="docs/gallery/furniture_4.jpg" alt="Canapé en cuir"><br><sub>Un canapé</sub></td>
+</tr>
+</table>
+
+**Là où ça échoue**, et pourquoi
+
+<table>
+<tr>
+<td width="33%"><img src="docs/gallery/mixed_3.jpg" alt="Friperie : vêtements trouvés, livres en rayon manqués"><br><sub>Friperie : les vêtements sont trouvés, <b>pas les livres rangés en rayon</b>. Les livres d'entraînement étaient posés à plat ou empilés, jamais vus de dos sur une étagère.</sub></td>
+<td width="33%"><img src="docs/gallery/furniture_3.jpg" alt="Chambre : chaise trouvée, commode manquée"><br><sub>La chaise est trouvée, mais <b>la commode est manquée</b> : avec une centaine d'images de meubles seulement, les types plus rares ne sont pas encore appris.</sub></td>
+<td width="33%"><img src="docs/gallery/mixed_1.jpg" alt="Salon : meubles trouvés, télévision prise pour un livre"><br><sub>Canapé, fauteuil, table basse et meuble sont justes, mais <b>la télévision est prise pour un livre</b> : hors de ses 3 classes, le modèle ne connaît qu'un rectangle plat.</sub></td>
+</tr>
+</table>
+
+Ces échecs appellent la même solution que la classe `autre` : des données d'entraînement plus variées (livres en rayon,
+plus de types de meubles, objets courants comme exemples négatifs).
+
+<sub>Photos : Wikimedia Commons, voir les [crédits et licences](docs/gallery/CREDITS.md). Les versions annotées des
+photos sous CC BY-SA sont partagées sous la même licence.</sub>
+
 ## RF-DETR contre YOLO, sur les mêmes données
 
 Pour valider le choix du modèle, j'ai entraîné **YOLO11m** (Ultralytics, ~20 M de paramètres, pré-entraîné sur COCO)
@@ -132,12 +168,7 @@ pour RF-DETR. L'entraînement s'est arrêté de lui-même à **l'epoch 41** (8 m
 
 ## Essayer
 
-### 1. En ligne, sans rien installer
-
-**[Démo sur Hugging Face Spaces](https://huggingface.co/spaces/yous922/rfdetr-object-detection)** : envoyez une photo
-et voyez les détections du vrai modèle entraîné.
-
-### 2. En local avec Docker
+### 1. En local avec Docker
 
 ```bash
 git clone https://github.com/youssef922/rfdetr-object-detection.git
@@ -152,7 +183,7 @@ Sans poids fine-tunés, le service utilise les **poids publics COCO** (80 classe
 lancer et examiner toute la stack. Avec un checkpoint, placez-le dans `weights/checkpoint_best_total.pth` et relancez :
 il est chargé automatiquement.
 
-### 3. API REST
+### 2. API REST
 
 ```bash
 # Envoi d'un fichier
@@ -179,7 +210,6 @@ Le détail du format de réponse est dans la [version anglaise](README.md#3-rest
 | Packaging | image Docker CPU avec healthcheck, utilisateur non-root, poids montés en volume en lecture seule |
 | Qualité | pytest (le modèle est remplacé par un faux backend : les tests tournent en quelques secondes, sans poids), ruff, GitHub Actions |
 | Sécurité | job de CI qui échoue si un fichier de poids est commité |
-| Déploiement | quand la CI passe sur `main`, GitHub Actions met à jour le Space Hugging Face ; les poids restent dans un dépôt HF privé |
 
 ### Développement
 

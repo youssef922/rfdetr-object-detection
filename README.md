@@ -1,7 +1,6 @@
 # RF-DETR object detection for second-hand listings
 
 [![CI](https://github.com/youssef922/rfdetr-object-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/youssef922/rfdetr-object-detection/actions/workflows/ci.yml)
-[![Open in Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/yous922/rfdetr-object-detection)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![Model](https://img.shields.io/badge/model-RF--DETR%20Medium-2E86AB)
 ![License](https://img.shields.io/badge/code-MIT-green)
@@ -13,8 +12,8 @@
 > Built for **Valoca**, a start-up developing a local second-hand marketplace app.
 > The training data, the fine-tuned weights and the rest of the production pipeline belong to the company and are **not published**.
 > This repository contains **my own contribution**, the object detection model, rewritten as a standalone service.
-> The [live demo](https://huggingface.co/spaces/yous922/rfdetr-object-detection) runs the real fine-tuned model (weights kept in a private repository);
-> the Docker image in this repository runs the same code with public COCO weights.
+> The [gallery](#on-photos-it-has-never-seen) shows the real fine-tuned model on new photos; the Docker image in this
+> repository runs the same code with public COCO weights.
 
 ## The problem
 
@@ -74,6 +73,43 @@ a book or furniture: very heterogeneous by design and with very few examples, so
 (see [Next steps](#limits-and-next-steps)). With only 10 furniture and 6 "other" objects in the test set, the
 per-class scores of these two classes should be read as indications rather than precise measures.
 
+## On photos it has never seen
+
+The fine-tuned model run on 16 freely licensed photos from Wikimedia Commons, **none of them from the training or
+test data** (~80 ms per image on a T4). All 16 results, including the failures, are in
+[`docs/gallery/detections.json`](docs/gallery/detections.json).
+
+**Where it works**
+
+<table>
+<tr>
+<td width="33%"><img src="docs/gallery/books_2.jpg" alt="13 stacked books detected one by one"><br><sub>13 stacked books, found one by one</sub></td>
+<td width="33%"><img src="docs/gallery/clothes_2.jpg" alt="17 folded t-shirts on shop shelves"><br><sub>17 folded t-shirts on shop shelves</sub></td>
+<td width="33%"><img src="docs/gallery/clothes_3.jpg" alt="Baby clothes laid out on a sofa"><br><sub>Baby clothes laid out, a typical listing photo</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/books_3.jpg" alt="Books stacked on a desk"><br><sub>Books on a desk, ignoring the lamps</sub></td>
+<td><img src="docs/gallery/furniture_1.jpg" alt="Chair"><br><sub>A chair, and the one cut off at the edge</sub></td>
+<td><img src="docs/gallery/furniture_4.jpg" alt="Leather sofa"><br><sub>A sofa</sub></td>
+</tr>
+</table>
+
+**Where it fails**, and why
+
+<table>
+<tr>
+<td width="33%"><img src="docs/gallery/mixed_3.jpg" alt="Charity shop: clothes found, books on shelves missed"><br><sub>Charity shop: the clothes are found, the <b>books on shelves are not</b>. The training books were lying flat or stacked, never seen spine-out on a shelf.</sub></td>
+<td width="33%"><img src="docs/gallery/furniture_3.jpg" alt="Bedroom: chair found, dresser missed"><br><sub>The chair is found, but <b>the dresser is missed</b>: with only ~100 furniture images, rarer furniture types are not learned yet.</sub></td>
+<td width="33%"><img src="docs/gallery/mixed_1.jpg" alt="Living room: furniture found, TV labelled book"><br><sub>Sofa, armchair, coffee table and cabinet are right, but <b>the TV is labelled "book"</b>: a flat rectangle is all the model knows outside its 3 classes.</sub></td>
+</tr>
+</table>
+
+These failures point to the same fix as the `other` class: more varied training data (books on shelves, more furniture
+types, everyday objects as negatives).
+
+<sub>Photos: Wikimedia Commons, see [credits and licences](docs/gallery/CREDITS.md). Annotated versions of CC BY-SA
+photos are shared under the same licence.</sub>
+
 ## RF-DETR vs YOLO, on the same data
 
 To check the model choice, I trained **YOLO11m** (Ultralytics, ~20 M parameters, COCO pre-trained) on exactly the
@@ -131,12 +167,7 @@ RF-DETR. Training stopped by itself at **epoch 41** (8 minutes on the T4), so YO
 
 ## Try it
 
-### 1. Online, nothing to install
-
-**[Live demo on Hugging Face Spaces](https://huggingface.co/spaces/yous922/rfdetr-object-detection)**: upload a
-photo and see the detections of the real fine-tuned model.
-
-### 2. Locally with Docker
+### 1. Locally with Docker
 
 ```bash
 git clone https://github.com/youssef922/rfdetr-object-detection.git
@@ -151,7 +182,7 @@ Without fine-tuned weights, the service uses the **public COCO weights** (80 eve
 can be run and inspected by anyone. If you have a checkpoint, put it in `weights/checkpoint_best_total.pth`
 and restart: it is picked up automatically.
 
-### 3. REST API
+### 2. REST API
 
 ```bash
 # Upload a file
@@ -196,7 +227,6 @@ Set `return_crops: true` to also receive a JPEG crop of each object, ready for t
 | Packaging | CPU Docker image with healthcheck, non-root user, weights mounted as a read-only volume |
 | Quality | pytest (the model is replaced by a fake backend, so tests run in seconds without weights), ruff, GitHub Actions |
 | Safety | CI job that fails if a weights file is ever committed |
-| Deployment | after CI passes on `main`, GitHub Actions syncs the code to the Hugging Face Space; the weights stay in a private HF repo |
 
 ```
 src/detector/
@@ -208,7 +238,7 @@ src/detector/
 ├── draw.py       # box rendering
 └── schemas.py    # request / response models
 tests/            # API, detector and UI tests
-space/            # Hugging Face Space: README and deployment script
+notebooks/        # model comparison and gallery notebooks (Colab)
 ```
 
 ### Development
