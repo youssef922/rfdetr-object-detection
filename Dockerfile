@@ -28,7 +28,10 @@ USER app
 # rfdetr saves it in the working directory; the build does not fail if the download is unavailable.
 RUN python -c "from rfdetr import RFDETRMedium; RFDETRMedium()" || echo "COCO weights will be downloaded at first start"
 
-ENV PYTHONPATH=/app/src \
+# Everything the model needs is now inside the image: never reach the network at runtime,
+# so the image keeps working even if a download source disappears in the future.
+ENV HF_HUB_OFFLINE=1 \
+    PYTHONPATH=/app/src \
     WEIGHTS_PATH=/app/weights/checkpoint_best_total.pth \
     EXAMPLES_DIR=/app/samples \
     PORT=7860
