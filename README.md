@@ -196,6 +196,7 @@ Set `return_crops: true` to also receive a JPEG crop of each object, ready for t
 | Packaging | CPU Docker image with healthcheck, non-root user, weights mounted as a read-only volume |
 | Quality | pytest (the model is replaced by a fake backend, so tests run in seconds without weights), ruff, GitHub Actions |
 | Safety | CI job that fails if a weights file is ever committed |
+| Deployment | after CI passes on `main`, GitHub Actions syncs the code to the Hugging Face Space; the weights stay in a private HF repo |
 
 ```
 src/detector/

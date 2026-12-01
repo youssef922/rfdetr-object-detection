@@ -1,0 +1,54 @@
+name: Deploy demo to Hugging Face
+
+# Every push to main that passes CI updates the live demo:
+# https://huggingface.co/spaces/yous922/rfdetr-object-detection
+#
+# One-time setup (GitHub repo -> Settings -> Secrets and variables -> Actions -> New repository secret):
+#   HF_TOKEN             Hugging Face token with WRITE access (creates / updates the Space and the weights repo)
+#   HF_SPACE_READ_TOKEN  Hugging Face token with READ access (stored in the Space to load the private weights)
+# The weights are never in this repository: upload checkpoint_best_total.pth once to the private
+# model repo yous922/rfdetr-object-detection-weights (created by the first run), then re-run this workflow.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-space
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the Hugging Face token is configured
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::warning::Secret HF_TOKEN is not set: skipping the deployment (see the comment at the top of this file)."
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/checkout@v4
+        if: env.SKIP != '1'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-python@v5
+        if: env.SKIP != '1'
+        with:
+          python-version: "3.12"
+      - if: env.SKIP != '1'
+        run: pip install "huggingface_hub>=0.25"
+      - name: Sync code and settings to the Space
+        if: env.SKIP != '1'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_READ_TOKEN: ${{ secrets.HF_SPACE_READ_TOKEN }}
+        run: python space/deploy_space.py

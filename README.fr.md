@@ -179,6 +179,7 @@ Le détail du format de réponse est dans la [version anglaise](README.md#3-rest
 | Packaging | image Docker CPU avec healthcheck, utilisateur non-root, poids montés en volume en lecture seule |
 | Qualité | pytest (le modèle est remplacé par un faux backend : les tests tournent en quelques secondes, sans poids), ruff, GitHub Actions |
 | Sécurité | job de CI qui échoue si un fichier de poids est commité |
+| Déploiement | quand la CI passe sur `main`, GitHub Actions met à jour le Space Hugging Face ; les poids restent dans un dépôt HF privé |
 
 ### Développement
 
