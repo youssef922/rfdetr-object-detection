@@ -167,20 +167,22 @@ RF-DETR. Training stopped by itself at **epoch 41** (8 minutes on the T4), so YO
 
 ## Try it
 
-### 1. Locally with Docker
+### 1. Locally with Docker, one command
 
 ```bash
-git clone https://github.com/youssef922/rfdetr-object-detection.git
-cd rfdetr-object-detection
-docker compose up --build
+docker run --rm -p 7860:7860 ghcr.io/youssef922/rfdetr-object-detection
 ```
+
+The image is pre-built by the CI (no build, no clone, CPU only). Once the log says *Model loaded and warmed up*:
 
 - Web demo: <http://localhost:7860>
 - REST API (Swagger): <http://localhost:7860/docs>
 
 Without fine-tuned weights, the service uses the **public COCO weights** (80 everyday classes), so the whole stack
 can be run and inspected by anyone. If you have a checkpoint, put it in `weights/checkpoint_best_total.pth`
-and restart: it is picked up automatically.
+and restart: it is picked up automatically
+(or mount it: `docker run -p 7860:7860 -v ./weights:/app/weights:ro ghcr.io/youssef922/rfdetr-object-detection`).
+To build the image yourself instead: `git clone` this repository, then `docker compose up --build`.
 
 ### 2. REST API
 

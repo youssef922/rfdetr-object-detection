@@ -7,6 +7,7 @@ import pytest
 from PIL import Image
 
 os.environ["DETECTOR_SKIP_APP"] = "1"  # do not build the module-level app on import
+os.environ["DETECTOR_WARMUP"] = "0"
 
 from detector.config import Settings  # noqa: E402
 from detector.model import Detector, RawPredictions  # noqa: E402

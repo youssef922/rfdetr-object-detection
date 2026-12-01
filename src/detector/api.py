@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -16,6 +18,7 @@ from .model import Detector
 from .schemas import DetectionResponse, DetectRequest, HealthResponse
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
+logger = logging.getLogger(__name__)
 
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024
 
@@ -24,7 +27,24 @@ def create_app(detector: Detector | None = None, with_ui: bool = True) -> FastAP
     settings = detector.settings if detector else Settings.from_env()
     detector = detector or Detector(settings)
 
+    def warm_up() -> None:
+        """Load the weights and run one prediction, so the first real request is fast."""
+        try:
+            from PIL import Image
+
+            detector.detect(Image.new("RGB", (640, 480), "white"), threshold=0.5)
+            logger.info("Model loaded and warmed up (%s weights)", detector.mode)
+        except Exception:
+            logger.exception("Warm-up failed: the model will be loaded on the first request")
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        if os.getenv("DETECTOR_WARMUP", "1") == "1":
+            threading.Thread(target=warm_up, daemon=True).start()
+        yield
+
     app = FastAPI(
+        lifespan=lifespan,
         title="RF-DETR object detection API",
         version=__version__,
         description=(

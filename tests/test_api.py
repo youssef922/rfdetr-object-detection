@@ -62,3 +62,16 @@ def test_upload_rejects_non_image(client):
 def test_openapi_lists_endpoints(client):
     paths = client.get("/openapi.json").json()["paths"]
     assert {"/health", "/api/detect", "/api/detect/upload"} <= set(paths)
+
+
+def test_warm_up_loads_the_model_at_startup(detector, monkeypatch):
+    import time
+
+    monkeypatch.setenv("DETECTOR_WARMUP", "1")
+    with TestClient(create_app(detector, with_ui=False)) as client:
+        for _ in range(50):
+            if detector.backend.calls:
+                break
+            time.sleep(0.02)
+        assert detector.backend.calls, "warm-up should run one prediction at startup"
+        assert client.get("/health").json()["model_loaded"] is True
